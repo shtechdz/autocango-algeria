@@ -1,1 +1,135 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Import calculator</title><link rel="stylesheet" href="assets/site.css"></head><body><header><h1>Import calculator</h1><nav><a href="index.html">Vehicles</a></nav></header><main><p>Shipping, exchange-rate and customs calculations will be added after their inputs and current Algerian legal basis are verified. Personal and commercial scenarios will be calculated separately.</p></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Import Cost Calculator | AutoCango Algeria</title>
+<link rel="stylesheet" href="assets/site.css">
+<style>
+.calculator{max-width:1000px;margin:24px auto;padding:24px}
+.panel{background:white;border:1px solid #dce3e9;border-radius:12px;padding:20px;margin:16px 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.field label{display:block;font-weight:600;margin-bottom:6px}
+.field input,.field select{width:100%;padding:11px;border:1px solid #cbd5df;border-radius:8px;font:inherit}
+.result{background:#eef5ff;border-radius:12px;padding:20px;margin-top:18px}
+.result strong{font-size:1.5rem}
+.muted{color:#687787;font-size:.9rem}
+.notice{background:#fff7e6;border-left:4px solid #d99a22;padding:12px;margin:12px 0}
+.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #e5e9ed}
+button{padding:11px 18px;border:0;border-radius:8px;background:#175fc1;color:white;font-weight:600;cursor:pointer}
+a{color:#175fc1}
+</style>
+</head>
+<body>
+<header>
+<p class="muted">CHINA → ALGERIA</p>
+<h1>Import cost calculator</h1>
+<p>Estimate the cost of importing an AutoCango vehicle into Algeria.</p>
+<nav><a href="index.html">Vehicle catalogue</a></nav>
+</header>
+
+<main class="calculator">
+<section class="panel">
+<h2>1. Select vehicle and import scenario</h2>
+<div class="fields">
+<div class="field">
+<label for="vehicle">Vehicle</label>
+<select id="vehicle"><option value="">Loading catalogue...</option></select>
+</div>
+
+<div class="field">
+<label for="fuel">Fuel / vehicle type</label>
+<select id="fuel">
+<option value="petrol">Petrol</option>
+</select>
+</div>
+<div class="field">
+<label for="engine">Engine capacity (cc)</label>
+<input id="engine" type="number" min="0" placeholder="Example: 1498">
+</div>
+</div>
+<p id="vehicleInfo" class="muted">Vehicle details will appear here.</p>
+</section>
+
+<section class="panel">
+<h2>2. Currency exchange rate</h2>
+<div class="notice">
+<strong>Parallel-market USD/DZD rate</strong><br>
+This is an editable market reference, not an official bank exchange rate. Confirm the actual rate before making a purchase.
+</div>
+<div class="fields">
+<div class="field">
+<label for="exchange">1 USD = DZD</label>
+<input id="exchange" type="number" min="1" step="0.01" value="254.33">
+</div>
+<div class="field">
+<label for="rateDate">Rate observation date</label>
+<input id="rateDate" type="date" value="2026-12-30">
+</div>
+<div class="field">
+<label for="rateSource">Rate source / notes</label>
+<input id="rateSource" value="ExchangeDZ — market sell reference">
+</div>
+</div>
+<p class="muted">The initial value is a dated reference, not a live feed. Market quotes can differ between sources and locations.</p>
+</section>
+
+<section class="panel">
+<h2>3. Shipping and additional costs (USD)</h2>
+<div class="fields">
+<div class="field"><label for="shipping">China → Algeria shipping</label><input id="shipping" type="number" min="0" value="1500"></div>
+<div class="field"><label for="insurance">Transport insurance</label><input id="insurance" type="number" min="0" value="0"></div>
+<div class="field"><label for="port">Algerian port / handling charges</label><input id="port" type="number" min="0" value="0"></div>
+<div class="field"><label for="broker">Customs broker / clearance</label><input id="broker" type="number" min="0" value="0"></div>
+<div class="field"><label for="other">Other expenses</label><input id="other" type="number" min="0" value="0"></div>
+</div>
+<p class="muted">Shipping and service amounts are editable planning assumptions. Replace them with actual quotations.</p>
+</section>
+
+<section class="panel">
+<h2>4. Customs duties and taxes</h2>
+<div class="notice">
+Use the official ALCES vehicle simulator to obtain the applicable full customs duties and taxes. Enter that amount below before any personal-import reduction.
+<br><a href="https://alces.douane.gov.dz/" target="_blank" rel="noopener">Open Algerian Customs ALCES portal</a>
+</div>
+<div class="fields">
+<div class="field">
+<label for="customs">Full customs duties and taxes (USD)</label>
+<input id="customs" type="number" min="0" value="0">
+</div>
+<div class="field">
+<label for="personalEligible">Personal-import eligibility</label>
+<select id="personalEligible">
+<option value="no">Not confirmed / not eligible</option>
+<option value="yes">I confirm all legal conditions are met</option>
+</select>
+</div>
+
+</div>
+<p class="muted">The personal-import reduction is calculated only when you confirm that all applicable legal conditions are met. Verify vehicle age, petrol fuel type, engine capacity and other requirements with Algerian Customs.</p>
+</section>
+
+<section class="panel">
+<h2>5. Estimated result</h2>
+<div id="result" aria-live="polite">
+Select a vehicle and enter your costs to calculate.
+</div>
+</section>
+
+<section class="panel">
+<h2>Legal and calculation notes
+
+1. Eligible petrol vehicles up to 1,800 cc: 50% reduction on the customs amount entered.
+2. Eligible petrol vehicles above 1,800 cc: 20% reduction on the customs amount entered.
+3. The reduction applies only when you confirm that all applicable personal-import legal conditions are met.
+4. The calculator does not determine customs duties or independently verify eligibility.
+5. This tool is a planning estimate, not a customs declaration, legal opinion or official assessment.
+
+<a href="https://douane.gov.dz/" target="_blank" rel="noopener">Algerian Customs</a> ·
+<a href="https://alces.douane.gov.dz/" target="_blank" rel="noopener">ALCES simulator</a>
+</p>
+</section>
+</main>
+<script src="assets/calculator.js"></script>
+</body>
+</html>
