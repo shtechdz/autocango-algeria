@@ -25,7 +25,7 @@ a{color:#175fc1}
 <p class="muted">CHINA → ALGERIA</p>
 <h1>Import cost calculator</h1>
 <p>Estimate the cost of importing an AutoCango vehicle into Algeria.</p>
-<nav><a href="index.html">Vehicle catalogue</a></nav>
+<nav><a href="index.html">Vehicle catalogue</a> · <a href="guide.html">Buying guide</a></nav>
 </header>
 
 <main class="calculator">
@@ -37,16 +37,7 @@ a{color:#175fc1}
 <select id="vehicle"><option value="">Loading catalogue...</option></select>
 </div>
 
-<div class="field">
-<label for="fuel">Fuel / vehicle type</label>
-<select id="fuel">
-<option value="petrol">Petrol</option>
-</select>
-</div>
-<div class="field">
-<label for="engine">Engine capacity (cc)</label>
-<input id="engine" type="number" min="0" placeholder="Example: 1498">
-</div>
+
 </div>
 <p id="vehicleInfo" class="muted">Vehicle details will appear here.</p>
 </section>
@@ -55,33 +46,32 @@ a{color:#175fc1}
 <h2>2. Currency exchange rate</h2>
 <div class="notice">
 <strong>Parallel-market USD/DZD rate</strong><br>
-This is an editable market reference, not an official bank exchange rate. Confirm the actual rate before making a purchase.
+Dated reference, not live and not an official bank rate. You can edit it.
 </div>
 <div class="fields">
 <div class="field">
 <label for="exchange">1 USD = DZD</label>
-<input id="exchange" type="number" min="1" step="0.01" value="254.33">
+<input id="exchange" value="254.33" type="number" min="1" step="0.01">
 </div>
 <div class="field">
 <label for="rateDate">Rate observation date</label>
-<input id="rateDate" type="date" value="2026-12-30">
+<input id="rateDate" value="2026-12-30" type="date">
 </div>
 <div class="field">
 <label for="rateSource">Rate source / notes</label>
 <input id="rateSource" value="ExchangeDZ — market sell reference">
 </div>
 </div>
-<p class="muted">The initial value is a dated reference, not a live feed. Market quotes can differ between sources and locations.</p>
 </section>
 
 <section class="panel">
-<h2>3. Shipping and additional costs (USD)</h2>
+<h2>3. Shipping and additional costs</h2>
 <div class="fields">
-<div class="field"><label for="shipping">China → Algeria shipping</label><input id="shipping" type="number" min="0" value="1500"></div>
-<div class="field"><label for="insurance">Transport insurance</label><input id="insurance" type="number" min="0" value="0"></div>
-<div class="field"><label for="port">Algerian port / handling charges</label><input id="port" type="number" min="0" value="0"></div>
-<div class="field"><label for="broker">Customs broker / clearance</label><input id="broker" type="number" min="0" value="0"></div>
-<div class="field"><label for="other">Other expenses</label><input id="other" type="number" min="0" value="0"></div>
+<div class="field"><label for="shipping">China → Algeria shipping (USD)</label><input id="shipping" type="number" min="0" value="1500"></div>
+<div class="field"><label for="insurance">Transport insurance (USD)</label><input id="insurance" type="number" min="0" value="0"></div>
+<div class="field"><label for="port">Algerian port / handling charges (DZD)</label><input id="port" type="number" min="0" value="0"></div>
+<div class="field"><label for="broker">Customs broker / clearance (DZD)</label><input id="broker" type="number" min="0" value="0"></div>
+<div class="field"><label for="other">Other expenses (DZD)</label><input id="other" type="number" min="0" value="0"></div>
 </div>
 <p class="muted">Shipping and service amounts are editable planning assumptions. Replace them with actual quotations.</p>
 </section>
@@ -94,14 +84,15 @@ Use the official ALCES vehicle simulator to obtain the applicable full customs d
 </div>
 <div class="fields">
 <div class="field">
-<label for="customs">Full customs duties and taxes (USD)</label>
+<label for="customs">Full customs duties and taxes (DZD)</label>
 <input id="customs" type="number" min="0" value="0">
+<p class="muted">USD equivalent: <strong id="customsUsd">$0</strong></p>
 </div>
 <div class="field">
 <label for="personalEligible">Personal-import eligibility</label>
 <select id="personalEligible">
 <option value="no">Not confirmed / not eligible</option>
-<option value="yes">I confirm all legal conditions are met</option>
+<option value="yes">All personal-import legal conditions met</option>
 </select>
 </div>
 
@@ -117,14 +108,15 @@ Select a vehicle and enter your costs to calculate.
 </section>
 
 <section class="panel">
-<h2>Legal and calculation notes
-
-1. Eligible petrol vehicles up to 1,800 cc: 50% reduction on the customs amount entered.
-2. Eligible petrol vehicles above 1,800 cc: 20% reduction on the customs amount entered.
-3. The reduction applies only when you confirm that all applicable personal-import legal conditions are met.
-4. The calculator does not determine customs duties or independently verify eligibility.
-5. This tool is a planning estimate, not a customs declaration, legal opinion or official assessment.
-
+<h2>Legal and calculation notes</h2>
+<ol>
+<li>Eligible petrol vehicles up to 1,800 cc: 50% reduction on the customs amount entered.</li>
+<li>Eligible petrol vehicles above 1,800 cc: 20% reduction on the customs amount entered.</li>
+<li>The reduction applies only when you confirm that all applicable personal-import legal conditions are met.</li>
+<li>The calculator does not determine customs duties or independently verify eligibility.</li>
+<li>This tool is a planning estimate, not a customs declaration, legal opinion or official assessment.</li>
+</ol>
+<p>
 <a href="https://douane.gov.dz/" target="_blank" rel="noopener">Algerian Customs</a> ·
 <a href="https://alces.douane.gov.dz/" target="_blank" rel="noopener">ALCES simulator</a>
 </p>
