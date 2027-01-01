@@ -18,10 +18,10 @@ function age(v,t){
  return `${d<=new Date()?t.old:t.turns} ${d.toISOString().slice(0,10)}`;
 }
 function draw(){
- const lang=$("lang").value,t=T[lang];
+ const lang=$("lang")?.value||"en",t=T[lang]||T.en;
  document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- $("search").placeholder=t.search;$("maxPrice").placeholder=t.price;$("maxKm").placeholder=t.km;
- const q=$("search").value.toLowerCase(),g=$("gear").value,a=$("accident").value.toLowerCase(),p=+$("maxPrice").value,k=+$("maxKm").value,s=$("sort").value;
+ if($("search"))$("search").placeholder=t.search;if($("maxPrice"))$("maxPrice").placeholder=t.price;if($("maxKm"))$("maxKm").placeholder=t.km;
+ const q=($("search")?.value||"").toLowerCase(),g=$("gear")?.value||"",a=($("accident")?.value||"").toLowerCase(),p=+($("maxPrice")?.value||0),k=+($("maxKm")?.value||0),s=$("sort")?.value||"";
  const list=all.filter(v=>[v.listing_id,v.brand,v.model].join(" ").toLowerCase().includes(q)&&(!g||v.transmission===g)&&(!a||String(v.accident_history||"Unknown").toLowerCase()===a)&&(!p||v.fob_price_usd<=p)&&(!k||(v.mileage!=null&&v.mileage<=k)))
   .sort((x,y)=>s==="km"?(x.mileage??1e9)-(y.mileage??1e9):(s==="low"?1:-1)*(x.fob_price_usd-y.fob_price_usd));
  $("cars").innerHTML=list.map(v=>{
@@ -34,4 +34,4 @@ function draw(){
  $("status").textContent=`${t.show}: ${list.length} / ${all.length} · ${t.checked}: ${checked ? new Date(checked).toLocaleString(lang) : "—"} · ${t.date}: ${exported ? new Date(exported).toLocaleString(lang) : "—"}`;
 }
 fetch("data/vehicles.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Catalogue unavailable");return r.json()}).then(d=>{all=d.vehicles||[];exported=d.generated_at_utc||"";checked=d.latest_vehicle_check_at||"";draw()}).catch(e=>$("status").textContent=e.message);
-["lang","search","gear","accident","maxPrice","maxKm","sort"].forEach(i=>$(i).addEventListener("input",draw));
+["lang","search","gear","accident","maxPrice","maxKm","sort"].forEach(i=>$(i)?.addEventListener("input",draw));
